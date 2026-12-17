@@ -13,17 +13,7 @@ export class AuthService {
   private userSubject = new BehaviorSubject<User | null>(this.restoreUser());
   user$ = this.userSubject.asObservable();
 
-  constructor(private http: HttpClient) {
-    if (this.token) {
-      this.http.get<User>(`${API}/auth/me`).subscribe({
-        next: user => {
-          localStorage.setItem(this.USER_KEY, JSON.stringify(user));
-          this.userSubject.next(user);
-        },
-        error: () => this.logout()
-      });
-    }
-  }
+  constructor(private http: HttpClient) {}
 
   private restoreUser(): User | null {
     try {
