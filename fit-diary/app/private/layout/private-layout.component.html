@@ -1,0 +1,14 @@
+    <div class="shell">
+      <aside class="sidebar">
+        <a routerLink="/" class="logo">FitDiary</a>
+        <p class="hello">Привет, {{ (auth.user$ | async)?.name }}!</p>
+        <nav>
+          <a routerLink="dashboard" routerLinkActive="active">Панель</a>
+          <a routerLink="workouts" routerLinkActive="active">Тренировки</a>
+          <a routerLink="metrics" routerLinkActive="active">Показатели</a>
+          <a *ngIf="(auth.user$ | async)?.role === 'admin'" routerLink="admin" routerLinkActive="active">Администрирование</a>
+        </nav>
+        <button class="btn outline" (click)="logout()">Выйти</button>
+      </aside>
+      <section class="content"><router-outlet></router-outlet></section>
+    </div>

@@ -1,0 +1,25 @@
+    <div class="head">
+      <h1>Тренировки</h1>
+      <a routerLink="new" class="btn">+ Добавить</a>
+    </div>
+
+    <!-- Template-driven форма: живой поиск -->
+    <input class="search" [(ngModel)]="query" placeholder="Поиск по названию или упражнению…">
+
+    <p *ngIf="loading">Загрузка…</p>
+    <p *ngIf="!loading && !filtered.length">Ничего не найдено.</p>
+
+    <div class="card workout" *ngFor="let w of filtered; trackBy: trackById" [appHighlight]="'#f0fdf4'">
+      <div class="row">
+        <h3>{{ w.title }} <small class="tag">{{ w.type }}</small></h3>
+        <span>{{ w.date | date:'dd.MM.yyyy' }} · {{ w.duration | duration }}</span>
+      </div>
+      <ul *ngIf="w.exercises.length">
+        <li *ngFor="let e of w.exercises">{{ e.name }}: {{ e.sets }}×{{ e.reps }} · {{ e.weight }} кг</li>
+      </ul>
+      <p *ngIf="w.notes" class="notes">{{ w.notes }}</p>
+      <div class="actions">
+        <a [routerLink]="[w.id, 'edit']" class="btn small">Изменить</a>
+        <button class="btn small danger" (click)="remove(w)">Удалить</button>
+      </div>
+    </div>

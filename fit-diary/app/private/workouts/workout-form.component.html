@@ -1,0 +1,55 @@
+    <h1>{{ id ? 'Редактирование' : 'Новая тренировка' }}</h1>
+
+    <div class="two-col">
+      <form [formGroup]="form" (ngSubmit)="save()" class="card">
+        <div class="form-group">
+          <label>Название</label>
+          <input formControlName="title" placeholder="Например: День груди">
+          <small class="error" *ngIf="form.controls.title.touched && form.controls.title.invalid">Введите название (от 3 символов)</small>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Дата</label><input type="date" formControlName="date"></div>
+          <div class="form-group"><label>Тип</label>
+            <select formControlName="type">
+              <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Минут</label><input type="number" formControlName="duration">
+            <small class="error" *ngIf="form.controls.duration.invalid">1–600</small></div>
+        </div>
+
+        <h3>Упражнения</h3>
+        <!-- Динамика: при вводе текста появляются подсказки-элементы -->
+        <div class="form-group">
+          <input [formControl]="exerciseQuery" placeholder="Начните вводить упражнение…">
+          <div class="chips" *ngIf="exerciseQuery.value">
+            <button type="button" class="chip" *ngFor="let s of suggestions" (click)="addExercise(s)">+ {{ s }}</button>
+            <button type="button" class="chip new" *ngIf="canCreate" (click)="addExercise(exerciseQuery.value!.trim())">
+              + Добавить «{{ exerciseQuery.value!.trim() }}»
+            </button>
+          </div>
+        </div>
+
+        <div formArrayName="exercises">
+          <div class="exercise" *ngFor="let ex of exercises.controls; let i = index" [formGroupName]="i">
+            <b>{{ ex.value.name }}</b>
+            <label>подх. <input type="number" formControlName="sets"></label>
+            <label>повт. <input type="number" formControlName="reps"></label>
+            <label>кг <input type="number" formControlName="weight"></label>
+            <button type="button" class="btn small danger" (click)="exercises.removeAt(i)">Удалить</button>
+          </div>
+        </div>
+
+        <div class="form-group"><label>Заметки</label><textarea rows="3" formControlName="notes"></textarea></div>
+        <button class="btn" [disabled]="form.invalid">Сохранить</button>
+        <a routerLink="/app/workouts" class="btn outline">Отмена</a>
+      </form>
+
+      <!-- Живой предпросмотр -->
+      <aside class="card preview">
+        <h3>Предпросмотр</h3>
+        <h2>{{ form.value.title || 'Без названия' }}</h2>
+        <p>{{ form.value.date }} · {{ form.value.type }} · {{ form.value.duration }} мин</p>
+        <ol><li *ngFor="let e of exercises.value">{{ e.name }} {{ e.sets }}×{{ e.reps }} · {{ e.weight }} кг</li></ol>
+      </aside>
+    </div>
