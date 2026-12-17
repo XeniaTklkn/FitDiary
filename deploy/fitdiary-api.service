@@ -1,0 +1,20 @@
+[Unit]
+Description=FitDiary Node.js API
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/fitdiary/backend
+EnvironmentFile=/opt/fitdiary/backend/.env
+ExecStart=/usr/bin/node /opt/fitdiary/backend/server.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/fitdiary/backend/data
+
+[Install]
+WantedBy=multi-user.target

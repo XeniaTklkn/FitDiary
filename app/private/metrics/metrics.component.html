@@ -1,0 +1,31 @@
+    <h1>Физические показатели</h1>
+
+    <form class="card form-row" [formGroup]="form" (ngSubmit)="save()">
+      <div class="form-group"><label>Дата</label><input type="date" formControlName="date"></div>
+      <div class="form-group"><label>Вес, кг</label><input type="number" step="0.1" formControlName="weight">
+        <small class="error" *ngIf="form.controls.weight.touched && form.controls.weight.invalid">20–400</small></div>
+      <div class="form-group"><label>Жир, %</label><input type="number" step="0.1" formControlName="bodyFat">
+        <small class="error" *ngIf="form.controls.bodyFat.invalid">0–70</small></div>
+      <div class="form-group"><label>Пульс покоя</label><input type="number" formControlName="pulse">
+        <small class="error" *ngIf="form.controls.pulse.invalid">30–220</small></div>
+      <div class="form-group buttons">
+        <button class="btn" [disabled]="form.invalid">{{ editingId ? 'Обновить' : 'Добавить' }}</button>
+        <button type="button" class="btn outline" *ngIf="editingId" (click)="reset()">Отмена</button>
+      </div>
+    </form>
+
+    <table class="table" *ngIf="metrics.length; else empty">
+      <thead><tr><th>Дата</th><th>Вес</th><th>Жир %</th><th>Пульс</th><th>Δ веса</th><th></th></tr></thead>
+      <tbody>
+        <tr *ngFor="let m of metrics; let i = index" appHighlight>
+          <td>{{ m.date | date:'dd.MM.yyyy' }}</td>
+          <td>{{ m.weight }}</td><td>{{ m.bodyFat }}</td><td>{{ m.pulse }}</td>
+          <td [class.good]="diff(i) < 0">{{ i ? (diff(i) > 0 ? '+' : '') + diff(i) : '-' }}</td>
+          <td>
+            <button class="btn small" (click)="edit(m)">Изменить</button>
+            <button class="btn small danger" (click)="remove(m)">Удалить</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #empty><p>Замеров пока нет.</p></ng-template>

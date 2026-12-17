@@ -1,0 +1,27 @@
+    <h1>Панель</h1>
+    <p *ngIf="loading">Загрузка…</p>
+    <ng-container *ngIf="!loading">
+      <div class="grid">
+        <div class="card stat"><span>{{ workouts.length }}</span>тренировок</div>
+        <div class="card stat"><span>{{ totalMinutes | duration }}</span>всего времени</div>
+        <div class="card stat"><span>{{ lastWeight ?? '-' }}</span>вес, кг</div>
+        <div class="card stat"><span [class.good]="weightDelta < 0">{{ weightDelta > 0 ? '+' : '' }}{{ weightDelta }}</span>изменение веса, кг</div>
+      </div>
+
+      <div class="card">
+        <h3>Динамика веса</h3>
+        <svg *ngIf="points.length > 1; else noData" viewBox="0 0 300 100" class="chart">
+          <polyline [attr.points]="polyline" fill="none" stroke="#2563eb" stroke-width="2"/>
+          <circle *ngFor="let p of points" [attr.cx]="p.x" [attr.cy]="p.y" r="3" fill="#2563eb"/>
+        </svg>
+        <ng-template #noData><p>Добавьте минимум два замера на странице «Показатели».</p></ng-template>
+      </div>
+
+      <div class="card">
+        <h3>Последние тренировки</h3>
+        <p *ngIf="!workouts.length">Пока нет записей. <a routerLink="../workouts/new">Добавить</a></p>
+        <div class="row" *ngFor="let w of workouts.slice(0, 3)" appHighlight>
+          <b>{{ w.title }}</b><span>{{ w.date | date:'dd.MM.yyyy' }} · {{ w.duration | duration }}</span>
+        </div>
+      </div>
+    </ng-container>
