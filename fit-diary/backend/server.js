@@ -162,6 +162,16 @@ app.post('/api/auth/login', asyncRoute(async (req, res) => {
     return res.status(401).json({ message: 'Неверный email или пароль' });
   }
 
+  const adminEmail = String(process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  if (adminEmail && email === adminEmail && user.role !== 'admin') {
+    await database.update(databaseData => {
+      const account = databaseData.users.find(item => item.id === user.id);
+      if (account) account.role = 'admin';
+      return account;
+    });
+    user.role = 'admin';
+  }
+
   return res.json({ user: publicUser(user), token: createToken(user) });
 }));
 
