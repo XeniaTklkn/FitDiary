@@ -1,0 +1,11 @@
+    <section class="hero">
+      <h1>Личный дневник тренировок</h1>
+      <p>Записывайте тренировки, следите за весом, пульсом и процентом жира, чтобы наблюдать за прогрессом.</p>
+      <a routerLink="/auth/register" class="btn big">Начать бесплатно</a>
+    </section>
+    <section class="grid">
+      <div class="card" *ngFor="let f of features" [appHighlight]="'#fff7e6'">
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
+      </div>
+    </section>

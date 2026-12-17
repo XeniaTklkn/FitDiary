@@ -1,0 +1,15 @@
+    <header class="topbar">
+      <a routerLink="/" class="logo">FitDiary</a>
+      <nav>
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Главная</a>
+        <a routerLink="/about" routerLinkActive="active">О проекте</a>
+        <ng-container *ngIf="auth.user$ | async as user; else guest">
+          <a routerLink="/app" class="btn">Мой дневник ({{ user.name }})</a>
+        </ng-container>
+        <ng-template #guest>
+          <a routerLink="/auth/login">Войти</a>
+          <a routerLink="/auth/register" class="btn">Регистрация</a>
+        </ng-template>
+      </nav>
+    </header>
+    <main class="container"><router-outlet></router-outlet></main>

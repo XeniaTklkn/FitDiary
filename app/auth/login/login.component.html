@@ -1,0 +1,16 @@
+    <h2>Вход</h2>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="you@mail.ru">
+        <small class="error" *ngIf="form.controls.email.touched && form.controls.email.invalid">Введите корректный email</small>
+      </div>
+      <div class="form-group">
+        <label>Пароль</label>
+        <input type="password" formControlName="password">
+        <small class="error" *ngIf="form.controls.password.touched && form.controls.password.invalid">Минимум 6 символов</small>
+      </div>
+      <p class="error" *ngIf="error">{{ error }}</p>
+      <button class="btn" [disabled]="form.invalid || loading">Войти</button>
+    </form>
+    <p>Нет аккаунта? <a routerLink="/auth/register">Регистрация</a></p>
