@@ -328,6 +328,18 @@ for (const resource of resources) {
   }));
 }
 
+const frontendDirectory = path.resolve(__dirname, '..', 'dist', 'fit-diary', 'browser');
+app.use(express.static(frontendDirectory));
+
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api/')) {
+    return next();
+  }
+  return res.sendFile(path.join(frontendDirectory, 'index.html'), error => {
+    if (error) next(error);
+  });
+});
+
 app.use((err, _req, res, _next) => {
   console.error(err);
   res.status(500).json({ message: 'Внутренняя ошибка сервера' });
